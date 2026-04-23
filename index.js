@@ -27,7 +27,6 @@ let users = [
 
 async function checkVisisted() {
   const result = await db.query(
-    "SELECT country_code FROM visited_countries JOIN users ON users.id = user_id WHERE user_id = $1;",
     [currentUserId]
   );
   let countries = [];
@@ -45,7 +44,7 @@ async function getCurrentUser() {
 
 app.get("/", async (req, res) => {
   const countries = await checkVisisted();
-  const current User = await getCurrentUser();
+  const currentUser = await getCurrentUser();
   res.render("index.ejs", {
     countries: countries,
     total: countries.length,
@@ -89,8 +88,6 @@ app.post("/user", async (req, res) => {
 });
 
 app.post("/new", async (req, res) => {
-  //Hint: The RETURNING keyword can return the data that was inserted.
-  //https://www.postgresql.org/docs/current/dml-returning.html
   const name = req.body.name;
   const color = req.body.color;
 
